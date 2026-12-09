@@ -1,0 +1,50 @@
+html {
+  scroll-padding-top: 3.4rem;
+}
+
+.preview-switcher {
+  position: sticky;
+  z-index: 90;
+  top: 0;
+  padding: .28rem .55rem;
+  border-bottom: 1px solid #3b4350;
+  background: #1c2129;
+  color: #f7f8fa;
+  font: 650 .78rem/1.1 system-ui, sans-serif;
+}
+
+.preview-switcher__links {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .2rem;
+  width: min(100%, 36rem);
+  margin-inline: auto;
+}
+
+.preview-switcher a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 2.75rem;
+  border-radius: .4rem;
+  color: #f7f8fa;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.preview-switcher__label {
+  margin-right: .22em;
+}
+
+.preview-switcher a:hover { background: #3a424e; }
+.preview-switcher a[aria-current] { background: #ffd16a; color: #1b1b19; }
+.preview-switcher a:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+
+@media (max-width: 450px) {
+  .preview-switcher { padding-inline: .28rem; font-size: .67rem; }
+  .preview-switcher__links { gap: .1rem; }
+}
+
+@media (max-width: 359px) {
+  .preview-switcher__label { display: none; }
+}

@@ -1,0 +1,79 @@
+.catalog-page .equipment-directory {
+  padding-block: clamp(2.05rem, 4.2vw, 4.7rem);
+}
+.catalog-page .equipment-directory h2 { max-width: none; font-size: clamp(1.9rem, 4vw, 4.15rem); }
+.catalog-page .equipment-directory-grid { gap: .75rem; }
+.catalog-page .equipment-directory-group {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border-top: 3px solid #eaa274;
+}
+.catalog-page .equipment-directory-group ul { flex: 1; }
+.catalog-page .equipment-directory-group a { min-height: 2.4rem; padding-block: .48rem; }
+.catalog-page .equipment { padding-top: clamp(1.8rem, 4.2vw, 4.2rem); }
+.catalog-page .equipment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.75rem, 1.5vw, 1.55rem); }
+.catalog-page .equipment-card-media { aspect-ratio: 2.34; }
+.catalog-page .equipment-card-media img { filter: none; }
+.catalog-page .equipment-card-body { padding-bottom: .55rem; }
+.catalog-page .equipment-card-actions { padding-top: .55rem; }
+.catalog-page .equipment-card-quote { border-radius: 999px; }
+
+.product-page .product-top-grid {
+  grid-template-columns: minmax(0, 1.37fr) minmax(0, .63fr);
+  grid-template-rows: auto auto;
+  grid-template-areas: "gallery intro" "gallery specs";
+  align-items: start;
+  gap: 1rem clamp(1.15rem, 3vw, 3.15rem);
+}
+.product-page .product-gallery {
+  display: grid;
+  grid-template-columns: clamp(3.75rem, 6.4vw, 6rem) minmax(0,1fr);
+  gap: .55rem;
+  padding: .6rem;
+  background: #202a31;
+  border-radius: 1rem;
+}
+.product-page .product-visual { grid-area: 1 / 2; align-self: start; aspect-ratio: 1.46; }
+.product-page .product-photos {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: stretch;
+  gap: .5rem;
+  padding: 0;
+}
+.product-page .product-photo-caption { color: #f1f5f8; }
+.product-page .product-thumbnails { display: grid; grid-template-columns: minmax(0, 1fr); }
+.product-page .product-thumb { width: 100%; }
+.product-page .product-key-specs > div { background: #e4edf1; }
+.product-page .product-pricing .button { border-radius: 999px; }
+.product-page .product-details .product-detail-layout {
+  grid-template-columns: minmax(0, .68fr) minmax(0, 1fr);
+  padding: clamp(1rem, 3vw, 2.4rem);
+  border: 1px solid #d1dce2;
+  border-radius: 1.35rem;
+  background: white;
+}
+.product-page .product-options-grid article { background: #fff4ea; }
+
+.home .home-services__layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.home .service-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .7rem; }
+.home .service-list article { grid-column: span 2; display: block; min-height: 0; margin: 0; }
+.home .service-list article:nth-child(n + 4) { grid-column: span 3; }
+.home .service-list article h3 { margin-bottom: .5rem; }
+
+@media (max-width: 880px) {
+  .product-page .product-top-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "gallery" "specs"; }
+}
+@media (max-width: 660px) {
+  .catalog-page .equipment-grid, .product-page .product-details .product-detail-layout { grid-template-columns: minmax(0,1fr); }
+  .home .service-list { display: block; }
+  .home .service-list article { margin-bottom: .55rem; }
+}
+@media (max-width: 470px) {
+  .product-page .product-gallery { grid-template-columns: minmax(0, 1fr); }
+  .product-page .product-visual, .product-page .product-photos { grid-area: auto; }
+  .product-page .product-thumbnails { grid-template-columns: repeat(4, minmax(0,1fr)); }
+}

@@ -1,0 +1,70 @@
+.catalog-hero h1 span { display: inline; }
+.catalog-hero-copy { padding-bottom: clamp(1.6rem, 4vw, 3.2rem); }
+.catalog-hero-media { opacity: .8; }
+
+.equipment > .wrap {
+  display: grid;
+  grid-template-columns: minmax(10.5rem, .24fr) minmax(0, 1fr);
+  gap: 0 clamp(1rem, 3vw, 3rem);
+}
+
+.equipment-heading { grid-column: 1 / -1; }
+.equipment-filters {
+  align-self: start;
+  display: grid;
+  gap: 0;
+  border: 1px solid #3c4048;
+  padding: 0;
+  background: #1a1d22;
+}
+.equipment-filters a {
+  justify-content: start;
+  min-height: 2.8rem;
+  border: 0;
+  border-bottom: 1px solid #3c4048;
+  color: #f1f2f4;
+}
+.equipment-filters a:hover,
+.equipment-filters a[aria-current] {
+  box-shadow: inset 3px 0 var(--accent);
+  background: #313740;
+  color: white;
+}
+.equipment-state { min-height: 1.7rem; margin: 0 0 .65rem; }
+.equipment-grid { gap: .75rem; }
+.equipment-card { border-top: 0; }
+.equipment-card-media { aspect-ratio: 2.05; }
+.equipment-card-body { padding: .95rem; }
+.equipment-card-body h3 { font-size: 1.12rem; }
+.equipment-card-body p { font-size: .88rem; }
+
+.product-top-grid {
+  grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr);
+  align-items: start;
+}
+.product-key-specs { grid-template-columns: 1fr; gap: 0; padding-block: 0; }
+.product-key-specs div,
+.product-key-specs div + div {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .7rem;
+  padding: .65rem 0;
+  border-left: 0;
+}
+.product-key-specs div + div { border-top: 1px solid #4b4f58; }
+.product-top .product-pricing { border-inline-start: 3px solid var(--accent); padding-left: .85rem; }
+.product-top .product-visual { aspect-ratio: 1.7; }
+.product-detail-layout { grid-template-columns: minmax(0, .5fr) minmax(0, 1fr); }
+.product-table tbody tr:nth-child(even) { background: #f4f5f6; }
+
+@media (max-width: 980px) {
+  .equipment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .equipment > .wrap, .product-top-grid, .product-detail-layout { grid-template-columns: minmax(0, 1fr); }
+  .equipment-filters { display: flex; flex-wrap: wrap; margin-bottom: 1rem; }
+  .equipment-filters a { border-right: 1px solid #3c4048; }
+}
+@media (max-width: 520px) {
+  .equipment-grid { grid-template-columns: minmax(0, 1fr); }
+}

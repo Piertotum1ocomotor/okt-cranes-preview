@@ -1,0 +1,78 @@
+html:has(.quote-dialog[open]) { overflow: hidden; }
+
+.quote-dialog {
+  --quote-inset: clamp(.55rem, 6dvh, 3.4rem);
+  --ink: #17191d;
+  --muted: #535a62;
+  position: fixed;
+  inset: var(--quote-inset) 0 auto;
+  margin: 0 auto;
+  width: min(40rem, calc(100vw - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--quote-inset));
+  padding: 0;
+  border: 1px solid #454951;
+  border-top: 3px solid var(--accent);
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: 0 1.4rem 4.5rem #0006;
+  overscroll-behavior: contain;
+}
+.quote-dialog::backdrop { background: #0b0d12bd; }
+.quote-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .9rem;
+  padding: .95rem clamp(1rem, 3.5vw, 1.65rem);
+  color: #fafcfd;
+  background: #17191d;
+}
+.quote-header h2 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(1.15rem, 3.4vw, 1.63rem);
+  letter-spacing: -.035em;
+  line-height: 1.17;
+  text-wrap: initial;
+}
+.quote-header h2:focus { outline: none; }
+.quote-close {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: inherit;
+  background: #24262b;
+  border: 1px solid #707681;
+  cursor: pointer;
+}
+.quote-close:hover { color: var(--accent); border-color: var(--accent); }
+.quote-body { padding: clamp(.9rem, 3.5vw, 1.65rem); }
+.quote-body .request-form,
+.quote-body .request-success {
+  padding: 0;
+  border: 0;
+  gap: .88rem;
+}
+.quote-body .form-field textarea { min-height: 6.2rem; }
+.quote-body .questionnaire { margin-top: 1rem; }
+.quote-body [aria-invalid="true"] { scroll-margin-top: 5.5rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .quote-dialog[open] { animation: quote-enter .26s cubic-bezier(.22,1,.36,1) both; }
+  .quote-dialog[open]::backdrop { animation: quote-dim .2s ease-out both; }
+  @keyframes quote-enter {
+    from { opacity: 0; transform: translateY(-14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes quote-dim { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (max-width: 505px) {
+  .quote-dialog { width: calc(100vw - 1rem); }
+  .quote-header { padding-top: .7rem; padding-bottom: .7rem; }
+}

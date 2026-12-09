@@ -1,0 +1,5 @@
+.product-lead h1 { font-size: clamp(2rem, 11.6cqi, 5.65rem); }
+.product-lead h1 span { display: block; white-space: normal; }
+.product-thumbnails { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.product-main .product-table td { white-space: normal; }
+.product-document-quote { margin-top: 1rem; }

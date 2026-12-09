@@ -1,0 +1,50 @@
+.header-mobile-links { display: none; position: relative; }
+@media (max-width: 650px) {
+  .site-header.header-two-level .header-utilities,
+  .site-header.header-two-level .header-contact-mobile { display: none; }
+  .site-header.header-two-level .header-actions { gap: .42rem; }
+  .site-header.header-two-level .header-actions .header-phone { white-space: nowrap; }
+  .header-mobile-links { display: block; width: 2.45rem; flex: 0 0 auto; }
+  .header-mobile-links summary {
+    list-style: none;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 2.5rem;
+    border: 1px solid var(--header-rule);
+    color: var(--header-ink);
+    cursor: pointer;
+  }
+  .header-mobile-links summary::-webkit-details-marker { display: none; }
+  .header-mobile-links summary svg { width: 1.22rem; height: 1.22rem; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; }
+  .header-mobile-links[open] summary { border-color: var(--header-highlight); }
+  .header-mobile-links nav {
+    position: absolute;
+    z-index: 8;
+    inset: calc(100% + .4rem) 0 auto auto;
+    min-width: 10.8rem;
+    padding: .3rem;
+    color: var(--header-ink);
+    background: var(--header-surface);
+    border: 1px solid var(--header-rule);
+    box-shadow: 0 .7rem 1.75rem #10151430;
+  }
+  .header-mobile-links nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: .3rem .52rem;
+    font-size: .91rem;
+    font-weight: 750;
+    text-decoration: none;
+  }
+  .header-mobile-links nav a:hover, .header-mobile-links nav a:focus-visible {
+    background: var(--header-highlight);
+    color: #181a17;
+  }
+}
+@media (max-width: 355px) {
+  .header-mobile-links { width: 2.15rem; }
+  .site-header.header-two-level .header-actions { gap: .28rem; }
+  .site-header.header-two-level .header-actions .button { padding-inline: .37rem; }
+}

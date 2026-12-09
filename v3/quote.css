@@ -1,0 +1,80 @@
+html:has(.quote-dialog[open]) { overflow: hidden; }
+.quote-dialog {
+  --quote-offset: clamp(.55rem, 5dvh, 3rem);
+  position: fixed;
+  inset: var(--quote-offset) 0 auto;
+  width: min(38rem, calc(100vw - 1.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--quote-offset));
+  margin: 0 auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--white);
+  color: var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 1.5rem 4rem #191b184d;
+}
+.quote-dialog::backdrop { background: #171916a0; }
+.quote-header {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .9rem clamp(1rem,3.1vw,1.55rem);
+  background: var(--page);
+  border-bottom: 1px solid var(--line);
+}
+.quote-header h2 { font-size: clamp(1.18rem,3.45vw,1.6rem); letter-spacing: -.045em; }
+.quote-header h2:focus { outline: none; }
+.quote-close { width: 2.65rem; height: 2.65rem; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; border: 1px solid #858b80; background: var(--white); color: var(--ink); }
+.quote-close:hover { background: var(--accent); border-color: var(--accent); }
+.quote-body { padding: clamp(.95rem, 3.1vw, 1.55rem); }
+.request-form, .request-success {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  padding: clamp(1rem, 3.1vw, 1.8rem);
+  background: var(--white);
+  color: var(--ink);
+}
+.quote-body :is(.request-form,.request-success) { border: 0; padding: 0; gap: .85rem; }
+.form-field { display: grid; gap: .25rem; min-width: 0; }
+.form-field label, .attachment-button { font-weight: 800; font-size: .93rem; }
+.field-hint { margin-left: .25rem; font-size: .84rem; color: var(--muted); font-weight: 550; }
+.form-field input, .form-field textarea { min-width: 0; width: 100%; background: #fff; border: 1px solid #9c9f96; border-radius: .2rem; padding: .68rem .78rem; color: var(--ink); }
+.form-field textarea { min-height: 6.2rem; resize: vertical; }
+.form-fields-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
+.attachment-field { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem; }
+.attachment-button { display: flex; align-items: center; gap: .45rem; width: fit-content; min-height: 2.65rem; position: relative; padding: .45rem .65rem; border: 1px dashed #81867a; border-radius: .2rem; background: var(--page); cursor: pointer; }
+.attachment-button:hover, .attachment-button:focus-within { background: #fff2d7; outline: 1px solid #926100; outline-offset: 2px; }
+.attachment-button input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.file-selection { display: flex; align-items: center; gap: .3rem; max-width: 100%; padding-inline-start: .5rem; border: 1px solid var(--line); font-size: .875rem; }
+.file-selection span { overflow-wrap: anywhere; }
+.file-selection button { width: 2.65rem; min-width: 2.65rem; height: 2.65rem; display: grid; place-items: center; border: 0; background: transparent; }
+.file-selection button:hover { background: #fff2d7; }
+.form-submit { display: grid; justify-items: start; gap: .6rem; }
+.consent { display: flex; gap: .45rem; align-items: flex-start; font-size: .9rem; line-height: 1.4; }
+.consent input { flex: 0 0 auto; width: 1rem; height: 1rem; margin: .15rem 0 0; accent-color: #775000; }
+.field-error { font-size: .88rem; color: #a12216; font-weight: 700; }
+.required { color: #915e00; }
+.preview-note { color: var(--muted); font-size: .85rem; }
+.selection { padding: .25rem .58rem; border-left: 3px solid var(--accent); background: #ffedc9; width: fit-content; font-size: .92rem; font-weight: 800; overflow-wrap: anywhere; }
+.success-example { padding: .7rem .9rem; background: var(--page); border-left: 2px solid #926100; }
+.success-example blockquote { margin: .35rem 0 0; font-weight: 750; }
+.request-success > .icon { color: #745000; width: 1.8rem; height: 1.8rem; }
+.request-success .button { width: fit-content; }
+.questionnaire { display: inline-block; margin-top: .9rem; }
+.quote-body [aria-invalid="true"] { scroll-margin-top: 5.25rem; }
+@media (max-width: 520px) { .form-fields-row { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) {
+  .quote-dialog[open] { animation: quote-drop .25s cubic-bezier(.22,.7,.26,1) both; }
+  @keyframes quote-drop { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+}

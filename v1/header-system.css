@@ -1,0 +1,96 @@
+.site-header.header-two-level {
+  --header-surface: var(--header-paper, #f8f8f5);
+  --header-ink: var(--header-foreground, #1b1c19);
+  --header-rule: var(--header-divider, #d4d6cf);
+  --header-highlight: var(--accent, #ffab02);
+  background: var(--header-surface);
+  color: var(--header-ink);
+  border-bottom: 1px solid var(--header-rule);
+}
+.site-header.header-two-level[data-header-theme="dark"] {
+  --header-surface: #15161a;
+  --header-ink: #fafcfd;
+  --header-rule: #42454c;
+}
+.header-two-level .site-header__inner {
+  min-height: 4.65rem;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto auto;
+  gap: clamp(.7rem,2vw,2rem);
+  align-items: center;
+}
+.header-two-level .brand { display: inline-flex; min-width: 0; align-items: center; gap: .55rem; color: var(--header-ink); text-decoration: none; }
+.header-two-level .brand img { width: 2.6rem; height: 2.6rem; flex: 0 0 auto; }
+.header-two-level .brand-name { display: block; color: inherit; max-width: 9rem; font-size: .65rem; font-weight: 800; line-height: 1.2; text-transform: uppercase; }
+.header-utilities { display: flex; justify-content: end; align-items: center; gap: clamp(.65rem,1.8vw,1.5rem); }
+.header-utilities a, .header-two-level .header-phone {
+  color: var(--header-ink);
+  text-decoration: none;
+  font-weight: 750;
+  font-size: .86rem;
+  white-space: nowrap;
+}
+.header-utilities a:hover, .header-two-level .header-phone:hover { text-decoration: underline; text-decoration-color: var(--header-highlight); text-underline-offset: .22em; }
+.header-two-level .header-actions { grid-area: auto; display: flex; align-items: center; justify-self: end; gap: .7rem; }
+.header-two-level .header-actions .button {
+  display: inline-flex;
+  min-height: 2.5rem;
+  border: 1px solid transparent;
+  padding: .45rem .82rem;
+  white-space: nowrap;
+  color: #fff;
+  background: #222521;
+  font-size: .81rem;
+  font-weight: 800;
+}
+.header-two-level[data-header-theme="dark"] .header-actions .button { color: #16130d; background: var(--header-highlight); }
+.header-two-level .header-actions .button:hover { color: #16130d; background: var(--header-highlight); border-color: #866000; }
+.header-categories { border-top: 1px solid var(--header-rule); }
+.header-categories__items { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 .75rem; padding-block: .1rem; }
+.header-categories__items a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: .34rem .15rem;
+  color: var(--header-ink);
+  font-size: .89rem;
+  font-weight: 750;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.header-categories__items a:first-child::before { content: ''; flex: 0 0 auto; width: .46rem; height: .46rem; margin-right: .38rem; background: var(--header-highlight); }
+.header-categories__items a:hover::after, .header-categories__items a[aria-current]::after {
+  content: '';
+  position: absolute;
+  bottom: .25rem;
+  left: .1rem;
+  right: .1rem;
+  height: 2px;
+  background: var(--header-highlight);
+}
+@media (max-width: 950px) {
+  .header-two-level .site-header__inner { min-height: 4rem; }
+  .header-categories__items { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0 .6rem; }
+  .header-categories__items a { padding-inline: .15rem; border-bottom: 1px solid var(--header-rule); }
+  .header-categories__items a:nth-last-child(-n+4) { border-bottom: 0; }
+}
+@media (max-width: 650px) {
+  .header-two-level .site-header__inner { grid-template-columns: minmax(0,1fr) auto; gap: .4rem; min-height: 3.7rem; }
+  .header-two-level .header-utilities { display: none; }
+  .header-two-level .site-header__inner .brand img { width: 2.2rem; height: 2.2rem; }
+  .header-two-level .site-header__inner .brand-name { font-size: .58rem; }
+  .header-two-level .header-actions { gap: .45rem; }
+  .header-two-level .header-phone, .header-two-level .header-actions .button { font-size: .74rem; }
+  .header-two-level .header-actions .button { min-height: 2.35rem; padding: .35rem .5rem; }
+  .header-categories__items { gap: 0 .3rem; }
+  .header-categories__items a { min-height: 2.75rem; padding-inline: .08rem; font-size: .73rem; }
+  .header-categories__items a:first-child::before { display: none; }
+}
+@media (max-width: 390px) {
+  .header-two-level .site-header__inner .brand-name { display: none; }
+}
+@media (max-width: 355px) {
+  .header-categories__items a { font-size: .7rem; overflow-wrap: anywhere; }
+}
