@@ -77,9 +77,18 @@
 
 .home-catalog__grid, .home-projects__grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem,2.5vw,2.6rem); }
 .directory-card { display: flex; flex-direction: column; min-width: 0; border-top: 2px solid var(--accent); }
-.directory-card__cover { display: grid; position: relative; align-content: end; text-decoration: none; background: #e2e7eb; border-inline: 1px solid var(--line); overflow: hidden; }
-.directory-card__cover h3 { z-index: 1; display: grid; align-items: center; order: 2; min-height: 4.4rem; padding: .72rem 2.8rem .72rem .8rem; border-block: 1px solid var(--line); background: var(--white); font-size: clamp(1.28rem,2.05vw,2rem); text-transform: uppercase; }
-.directory-card__cover img { width: 100%; height: clamp(10rem,18vw,17rem); object-fit: contain; padding: .8rem; mix-blend-mode: multiply; transition: transform .3s ease; }
+.directory-card__cover { display: grid; grid-template-columns: minmax(0,1fr); container-type: inline-size; position: relative; text-decoration: none; background: #e2e7eb; border-inline: 1px solid var(--line); overflow: hidden; }
+.directory-card__cover h3 {
+  order: 2;
+  padding: .72rem .8rem;
+  border-block: 1px solid var(--line);
+  background: var(--white);
+  font-size: clamp(1.125rem,6.8cqi,2rem);
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+.directory-card__cover h3 span { display: block; }
+.directory-card__cover img { width: 100%; height: clamp(9rem,52cqi,14rem); object-fit: contain; padding: .8rem; mix-blend-mode: multiply; transition: transform .3s ease; }
 .directory-card__cover:hover img { transform: scale(1.035); }
 .directory-card__arrow { position: absolute; z-index: 2; right: 0; bottom: 0; display: grid; place-items: center; min-width: 2.6rem; min-height: 4.4rem; height: 25%; max-height: 4.4rem; border: 1px solid var(--line); background: var(--accent); font: 1rem/1 var(--mono); }
 .directory-card__cover:hover .directory-card__arrow { background: var(--accent-hover); }
@@ -157,7 +166,6 @@
   .home-band a:nth-child(3) { border-left: 1px solid var(--dark-line); }
   .home-section__heading { align-items: flex-start; flex-direction: column; }
   .home-catalog__grid, .home-projects__grid, .engineering__inner, .home-production__layout, .home-request__layout { grid-template-columns: 1fr; }
-  .directory-card__cover img { height: 13rem; }
   .home-production__layout { gap: 1rem; }
   .home-production__media { order: 2; }
   .service-list article { grid-template-columns: 1fr; }

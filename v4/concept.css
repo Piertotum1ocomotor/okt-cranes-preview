@@ -73,8 +73,6 @@
   border-bottom: 1px solid #b6bbba;
 }
 .home .directory-card:first-child { border-top: 1px solid #b6bbba; }
-.home .directory-card__cover { min-height: 10.1rem; }
-.home .directory-card__cover h3 { max-width: 12ch; }
 .home .directory-card .catalog-list { margin: 0; }
 .home .directory-card .catalog-list a { min-height: 2.5rem; }
 .home .directory-card__quote { margin: 0; text-decoration: underline; text-underline-offset: .22em; }
