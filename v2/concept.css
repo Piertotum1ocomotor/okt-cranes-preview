@@ -111,6 +111,11 @@
   .home .home-services__heading h2 { font-size: clamp(1.875rem, 7.8vw, 3.5rem); }
 }
 @media (max-width: 580px) {
+  .home .home-catalog { --catalog-text-inset: 1rem; }
+  .home .home-catalog .home-section__heading,
+  .home .directory-card__cover,
+  .home .directory-card .catalog-list a,
+  .home .directory-card__quote { padding-inline-start: var(--catalog-text-inset); }
   .home .directory-card, .home .home-production__layout { grid-template-columns: minmax(0, 1fr); }
   .home .directory-card__cover { grid-row: auto; }
   .home .directory-card .catalog-list, .home .service-list { grid-template-columns: 1fr; }
