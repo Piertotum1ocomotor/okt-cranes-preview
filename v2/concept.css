@@ -87,6 +87,7 @@
 .home .project-card .project-visual { aspect-ratio: 1.9; clip-path: none; }
 .home .project-actions .home-link { min-height: 2.75rem; }
 .home .home-services__layout { grid-template-columns: 1fr; gap: 2rem; }
+.home .home-services__heading h2 { max-width: none; }
 .home .service-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
 .home .service-list article { display: block; padding: 1rem 0 0; border-top: 2px solid #808478; }
 .home .service-list article p { margin-top: .45rem; }
@@ -105,6 +106,9 @@
   .home .home-projects__grid { grid-template-columns: 1fr; gap: 1.7rem; }
   .home .project-card, .home .project-card:first-child { border-left: 0; border-bottom: 1px solid #bfc4ba; padding: 0 0 1.1rem; }
   .home .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .home .home-services__heading h2 { font-size: clamp(1.875rem, 7.8vw, 3.5rem); }
 }
 @media (max-width: 580px) {
   .home .directory-card, .home .home-production__layout { grid-template-columns: minmax(0, 1fr); }
