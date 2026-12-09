@@ -9,13 +9,13 @@
         <p class="selection" id="${id('selection')}" hidden></p>
         <input id="${id('selected-product')}" name="product" type="hidden">
         <div class="form-field description-field">
-          <label for="${id('description')}">Описание задачи <span class="field-hint">или приложите файл</span></label>
+          <label for="${id('description')}">Описание задачи <span class="field-hint">или&nbsp;приложите файл</span></label>
           <textarea id="${id('description')}" name="description" rows="4" maxlength="4000"
             placeholder="Например, нужен мостовой кран для действующего цеха. Груз до 5 т, подкрановые пути уже есть."
             aria-describedby="${id('task-error')}"></textarea>
         </div>
         <div class="attachment-field">
-          <label class="attachment-button" for="${id('attachment')}">${clipIcon}<span>Прикрепить ТЗ, чертёж или фото</span>
+          <label class="attachment-button" for="${id('attachment')}">${clipIcon}<span>Прикрепить ТЗ, чертёж или&nbsp;фото</span>
             <input id="${id('attachment')}" name="attachment" type="file" aria-describedby="${id('task-error')}">
           </label>
           <div class="file-selection" id="${id('file-selection')}" hidden>
@@ -30,7 +30,7 @@
             <input id="${id('city')}" name="city" type="text" autocomplete="address-level2" maxlength="150">
           </div>
           <div class="form-field">
-            <label for="${id('contact')}">Телефон или рабочая почта <span class="required" aria-hidden="true">*</span></label>
+            <label for="${id('contact')}">Телефон или&nbsp;рабочая почта <span class="required" aria-hidden="true">*</span></label>
             <input id="${id('contact')}" name="contact" type="text" required maxlength="200" aria-describedby="${id('contact-error')}">
             <p class="field-error" id="${id('contact-error')}" hidden></p>
           </div>
@@ -38,21 +38,21 @@
         <div class="form-submit">
           <label class="consent">
             <input id="${id('consent')}" name="consent" type="checkbox" required aria-describedby="${id('consent-error')}">
-            <span>Согласен на <a href="privacy.html">обработку персональных данных</a></span>
+            <span>Согласен на&nbsp;<a href="privacy.html">обработку персональных данных</a></span>
           </label>
           <p class="field-error" id="${id('consent-error')}" hidden></p>
           <button class="button button--accent" type="submit" disabled>Отправить запрос</button>
-          <p class="preview-note" id="${id('preview-note')}">Демонстрационная форма. Передача данных в предпросмотре недоступна.</p>
+          <p class="preview-note" id="${id('preview-note')}">Демонстрационная форма. Передача данных в&nbsp;предпросмотре недоступна.</p>
         </div>
       </form>
       <div id="${id('request-success')}" class="request-success" role="region" aria-labelledby="${id('success-title')}" hidden>
         ${checkIcon}
-        <p id="${id('success-title')}" tabindex="-1">Данные не отправлены. Форма работает в режиме предпросмотра.</p>
+        <p id="${id('success-title')}" tabindex="-1">Данные не&nbsp;отправлены. Форма работает в&nbsp;режиме предпросмотра.</p>
         <div class="success-example">
           <p>Так выглядит подтверждение отправки</p>
-          <blockquote>Запрос получен. Свяжемся с вами по указанному контакту</blockquote>
+          <blockquote>Запрос получен. Свяжемся с&nbsp;вами по&nbsp;указанному контакту</blockquote>
         </div>
-        <button type="button" class="button button--outline" id="${id('new-request')}">Вернуться к форме</button>
+        <button type="button" class="button button--outline" id="${id('new-request')}">Вернуться к&nbsp;форме</button>
       </div>
       <a class="text-link questionnaire" href="oprosniki.html">Заполнить технический опросник</a>`;
   }

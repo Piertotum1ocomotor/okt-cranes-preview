@@ -110,7 +110,7 @@
 .home-services { background: var(--black); color: var(--white); }
 .home-services .home-label { color: var(--light-muted); }
 .home-services__layout { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(1.5rem,6vw,6rem); }
-.home-services__heading .button { margin-top: 1.4rem; border-color: #8895a1; }
+.home-services__heading .button { margin-top: 1.4rem; border-color: #8895a1; color: var(--white); }
 .home-services__heading .button:hover { color: var(--ink); background: var(--accent); border-color: var(--accent); }
 .service-list { border-top: 1px solid #6d7a86; }
 .service-list article { display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,1fr); gap: .45rem 1rem; padding: .85rem 0; border-bottom: 1px solid var(--dark-line); }

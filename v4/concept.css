@@ -119,6 +119,15 @@
 }
 @media (max-width: 720px) {
   .product-page .product-top-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "specs" "gallery"; }
+  .product-page .product-key-specs,
+  .product-page .product-pricing { background: transparent; }
+  .product-page .product-pricing {
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .product-page .product-pricing span { color: var(--product-muted); }
+  .product-page .product-pricing strong { color: inherit; }
   .home .directory-card, .home .home-production__layout, .home .home-request__layout { grid-template-columns: minmax(0, 1fr); }
   .home .home-request__panel { border: 0; border-top: 1px solid #aeb6b7; }
 }

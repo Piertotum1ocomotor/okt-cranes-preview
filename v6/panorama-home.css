@@ -25,7 +25,7 @@
 .pan-hero__inner { min-height: clamp(30rem,48vw,44rem); padding-block: 1.25rem 2.8rem; display: flex; flex-direction: column; justify-content: space-between; }
 .pan-hero__brand { font-size: clamp(6rem,18.4vw,16rem); color: #fff; font-weight: 650; line-height: .88; letter-spacing: -.115em; margin: .06em 0 0 -.045em; }
 .pan-hero__bottom { display: grid; grid-template-columns: minmax(0,1fr) minmax(14rem,.3fr); align-items: end; gap: 1.25rem 4rem; }
-.pan-hero h1 { max-width: 16ch; font-size: clamp(2.35rem,4.75vw,5.1rem); font-weight: 660; letter-spacing: -.06em; line-height: .97; text-shadow: 0 1px 14px #07131855; }
+.pan-hero h1 { max-width: 25ch; font-size: clamp(2.35rem,4.75vw,5.1rem); font-weight: 660; letter-spacing: -.06em; line-height: .97; text-wrap: balance; text-shadow: 0 1px 14px #07131855; }
 .pan-hero__actions { display:flex; align-items:center; flex-wrap:wrap; gap: .55rem 1.1rem; margin-top: 1.35rem; }
 .pan-hero__actions .button { color: #111; background: #fff; }
 .pan-hero__actions .button:hover { background: var(--accent); }
@@ -238,7 +238,7 @@
 .service-list article p { font-size: .94rem; color: var(--muted); }
 .home-production { background: #e6ecee; border-radius: 2rem; }
 .home-production__layout { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); align-items: center; gap: 1.25rem 4rem; }
-.home-production__media img { width: 100%; aspect-ratio: 1.6; object-fit: cover; border-radius: 1rem; }
+.home-production__media img { width: 100%; height: auto; aspect-ratio: 1.6; object-fit: cover; border-radius: 1rem; }
 .home-production__copy p, .home-request__copy p { color: var(--muted); margin-top: .85rem; }
 .home-production__links { display: grid; justify-items: start; gap: .45rem; margin-top: .85rem; }
 .home-request__panel { min-width: 0; }
@@ -262,6 +262,7 @@
 @media(max-width: 640px) {
  .pan-hero__inner { min-height: clamp(32rem,105vw,38rem); padding-block: 1.4rem; }
  .pan-hero__bottom { grid-template-columns: 1fr; gap: .9rem; }
+ .pan-hero h1 { font-size: clamp(1.6rem, 8vw, 2.5rem); }
  .pan-hero__project a { max-width: 18rem; padding: .33rem; grid-template-columns: minmax(0,.65fr) minmax(0,1fr); }
  .pan-hero__project img { height: 2.65rem; }
  .pan-hero__image { object-position: 58% 48%; }

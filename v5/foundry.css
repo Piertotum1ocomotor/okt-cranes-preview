@@ -364,8 +364,18 @@
   margin-top: 1.4rem;
 }
 
-.foundry-production__actions .home-link {
+.foundry-production__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.1rem;
+}
+
+.foundry-production__links .home-link {
+  align-items: center;
   min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
 }
 
 .home-projects {
@@ -530,6 +540,12 @@
 .home-catalog {
   border: 0;
   background: var(--page);
+}
+
+.home .home-catalog h2,
+.home .home-services h2 {
+  max-width: 25ch;
+  text-wrap: balance;
 }
 
 .directory-card {

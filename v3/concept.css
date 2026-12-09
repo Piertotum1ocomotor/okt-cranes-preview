@@ -84,7 +84,7 @@
 .home .home-projects > .wrap { display: grid; grid-template-columns: minmax(12rem, .29fr) minmax(0, 1fr); gap: clamp(1rem, 3.15vw, 3.3rem); }
 .home .home-projects .home-section__heading { flex-direction: column; align-items: start; justify-content: start; }
 .home .home-projects__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .95rem; }
-.home .project-card .project-visual { clip-path: none; aspect-ratio: 1.1; border-radius: .65rem; }
+.home .project-card .project-visual { clip-path: none; }
 .home .project-actions a { text-decoration: underline; text-underline-offset: .22em; }
 .home .home-production__layout { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
 .home .home-production__media { grid-area: 1 / 2; }
@@ -111,7 +111,6 @@
   .catalog-page .equipment-card { grid-template: auto 1fr / minmax(0, 1fr); }
   .catalog-page .equipment-card-media { aspect-ratio: 1.8; min-height: 0; }
   .home .home-projects__grid { grid-template-columns: minmax(0, 1fr); }
-  .home .project-card .project-visual { aspect-ratio: 1.7; }
   .home .home-production__copy, .home .home-production__media { grid-area: auto; }
   .home .home-production__layout { grid-template-columns: minmax(0, 1fr); }
   .home .home-request__copy { min-height: 14rem; }
